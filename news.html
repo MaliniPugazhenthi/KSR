@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | K S RADHAKRISHNAN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="profile-page">
+
+    <button id="menuToggle" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <button id="menuClose" class="menu-close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <img src="./assets/images/rightlogo.png" alt="Logo" class="corner-logo">
+
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Profile</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">English</a></li>
+                        <li><a href="profiletamil.html">Tamil</a></li>
+                        <li><a href="profilehindi.html">Hindi</a></li>
+                        <li><a href="profiletelugu.html">Telugu</a></li>
+                        <li><a href="profilemalyalam.html">Malayalam</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="pil.html">Public Interest Litigations</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Gallery</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="personalities.html">With Personalities</a></li>
+                        <li><a href="gallery.html">Personal</a></li>
+                        <li><a href="private.html">Private</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://www.youtube.com/@ksrvoice" target="_blank">KSR Voice - Videos</a></li>
+                <li><a href="news.html">News and Spotlights</a></li>
+                <li><a href="https://ksradhakrish.blogspot.com/" target="_blank">Blogs</a></li>
+                <li><a href="#">Columns</a></li>
+            </ul>
+        </nav>
+
+        <div class="social-icons">
+            <a href="https://www.facebook.com/p/Ks-Radhakrishnan-100089733910625/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/KSRadhakrish" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/@ksrvoice" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/ksradhakrishnanoffl/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://ksradhakrish.blogspot.com/" target="_blank"><i class="fas fa-blog"></i></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-quote">
+            வாழிய செந்தமிழ்! வாழ்கநற் றமிழர்! வாழிய பாரத மணித்திரு நாடு! இன்றெமை வருத்தும் இன்னல்கள் மாய்க!
+        </div>
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <div class="gallery-overlay">
+                <div id="news-scroll" class="news-scroll">
+                    <!-- Images will be loaded here by JavaScript -->
+                </div>
+            </div>
+            <div class="pagination-controls">
+                <button id="prevPage">Prev</button>
+                <span id="pageInfo"></span>
+                <button id="nextPage">Next</button>
+            </div>
+        </div>
+        
+    
+        <div class="bottom-quote">
+            The woods are lovely, dark and deep,
+            But I have promises to keep, <br>
+            And miles to go before I sleep.
+        </div>
+    </div>
+    
+
+    <div id="imagePopup" class="popup">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <img class="popup-content" id="popupImg">
+    </div>
+
+    <script>
+        function openPopup(src) {
+            document.getElementById("popupImg").src = src;
+            document.getElementById("imagePopup").style.display = "flex";
+        }
+        
+        function closePopup() {
+            document.getElementById("imagePopup").style.display = "none";
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const menuClose = document.getElementById('menuClose');
+            const sidebar = document.getElementById('sidebar');
+        
+            if (menuToggle && menuClose && sidebar) {
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.add('active');
+                    menuToggle.style.display = 'none';
+                });
+        
+                menuClose.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    menuToggle.style.display = 'block';
+                });
+            }
+        
+            // NEW: Handle dropdown toggles for mobile
+            document.querySelectorAll('.dropdown-toggle').forEach(function(toggle) {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const dropdownMenu = this.nextElementSibling;
+                    dropdownMenu.classList.toggle('show');
+                });
+            });
+        });
+        </script>
+   
+
+
+   <script>
+    const totalImages = 158;
+    const imagesPerPage = 12;
+    let currentPage = 1;
+
+    const imageExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp'];
+    const galleryScroll = document.getElementById('news-scroll');
+    const pageInfo = document.getElementById('pageInfo');
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+
+    function checkImage(path) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(path);
+            img.onerror = () => reject();
+            img.src = path;
+        });
+    }
+
+    async function findValidImage(index) {
+        for (let ext of imageExtensions) {
+            const path = `./assets/Documents/pers${index}.${ext}`;
+            try {
+                await checkImage(path);
+                return path;
+            } catch (e) {
+                continue;
+            }
+        }
+        return null;
+    }
+
+    async function renderImages(page) {
+        galleryScroll.innerHTML = '';
+
+        const start = (page - 1) * imagesPerPage + 1;
+        const end = Math.min(start + imagesPerPage - 1, totalImages);
+
+        for (let i = start; i <= end; i++) {
+            const validSrc = await findValidImage(i);
+            if (validSrc) {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                div.innerHTML = `<img src="${validSrc}" alt="Image ${i}" onclick="openPopup('${validSrc}')">`;
+                galleryScroll.appendChild(div);
+            } else {
+                console.warn(`Image pr${i} not found in any supported format.`);
+            }
+        }
+
+        pageInfo.textContent = `Page ${currentPage}`;
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = end >= totalImages;
+    }
+
+    prevBtn.addEventListener('click', async () => {
+        if (currentPage > 1) {
+            currentPage--;
+            await renderImages(currentPage);
+        }
+    });
+
+    nextBtn.addEventListener('click', async () => {
+        const nextStart = currentPage * imagesPerPage + 1;
+        if (nextStart <= totalImages) {
+            currentPage++;
+            await renderImages(currentPage);
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderImages(currentPage);
+    });
+</script>
+
+    
+
+</body>
+</html>

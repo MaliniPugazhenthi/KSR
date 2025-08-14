@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>K S RADHAKRISHAN</title>
+    <link rel="stylesheet" href="./assets/css/home.css">
+</head>
+<body>
+    
+    <button id="menuToggle" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="sidebar" id="sidebar">
+        <button id="menuClose" class="menu-close">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        
+        <img src="./assets/images/rightlogo.png" alt="Logo" class="corner-logo">
+        <nav>
+            <ul class="menu">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Profile</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">English</a></li>
+                        <li><a href="profiletamil.html">Tamil</a></li>
+                        <li><a href="profilehindi.html">Hindi</a></li>
+                        <li><a href="profiletelugu.html">Telugu</a></li>
+                        <li><a href="profilemalyalam.html">Malayalam</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="pil.html">Public Interest Litigations</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">Gallery</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="personalities.html">With Personalities</a></li>
+                        <li><a href="gallery.html">Personal</a></li>
+                        <li><a href="private.html">Private</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://www.youtube.com/@ksrvoice" target="_blank">KSR Voice - Videos</a></li>
+                <li><a href="news.html">News and Spotlights</a></li>
+                <li><a href="https://ksradhakrish.blogspot.com/" target="_blank">Blogs</a></li>
+                <li><a href="#">Columns</a></li>
+            </ul>
+        </nav>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/p/Ks-Radhakrishnan-100089733910625/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/KSRadhakrish" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/@ksrvoice" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/ksradhakrishnanoffl/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://ksradhakrish.blogspot.com/" target="_blank"><i class="fas fa-blog"></i></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-quote">
+            வாழிய செந்தமிழ்! வாழ்கநற் றமிழர்! வாழிய பாரத மணித்திரு நாடு! இன்றெமை வருத்தும் இன்னல்கள் மாய்க!
+        </div>
+
+        <div class="overlay">
+            <h1>K S RADHAKRISHNAN</h1>
+            <p class="tagline">Political Activist | Advocate | Arbitrator | Author | Columnist | Agriculturist | Environmental and Rights Activist</p>
+        </div>
+
+        <div id="imageViewer"></div>
+
+        <div class="bottom-quote">
+            The woods are lovely, dark and deep,
+            But I have promises to keep, <br>
+            And miles to go before I sleep.
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const menuClose = document.getElementById('menuClose');
+            const sidebar = document.getElementById('sidebar');
+        
+            if (menuToggle && menuClose && sidebar) {
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.add('active');
+                    menuToggle.style.display = 'none';
+                });
+        
+                menuClose.addEventListener('click', () => {
+                    sidebar.classList.remove('active');
+                    menuToggle.style.display = 'block';
+                });
+            }
+        
+            document.querySelectorAll('.dropdown-toggle').forEach(function(toggle) {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const dropdownMenu = this.nextElementSibling;
+                    dropdownMenu.classList.toggle('show');
+                });
+            });
+        });
+    </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const images = [
+        "./assets/images/per11.jpeg",
+        "./assets/images/per70.jpeg",
+        "./assets/images/pe28.jpg"
+    ];
+
+    const viewerContainer = document.getElementById("imageViewer");
+
+    const gallery = document.createElement("div");
+    gallery.style.display = "flex";
+    gallery.style.overflow = "hidden";
+    gallery.style.maxWidth = "960px";
+    gallery.style.width = "100%";
+    gallery.style.margin = "20px auto";
+    gallery.style.gap = "4px";
+    gallery.style.height = "350px";
+    gallery.style.boxSizing = "border-box";
+
+    let wrappers = [];
+
+    images.forEach((src, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.style.flexBasis = index === 0 ? "50%" : "25%";
+        wrapper.style.flexGrow = "0";
+        wrapper.style.flexShrink = "0";
+        wrapper.style.height = "100%";
+        wrapper.style.overflow = "hidden";
+        wrapper.style.transition = "flex-basis 0.5s ease";
+        wrapper.style.cursor = "pointer";
+        wrapper.style.position = "relative";
+        wrapper.style.borderRadius = "6px";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.objectPosition = "center center";
+        img.style.display = "block";
+        img.style.transition = "filter 0.5s ease";
+
+        if (index !== 0) {
+            img.style.filter = "blur(2px) brightness(50%)";
+        }
+
+        wrapper.appendChild(img);
+        gallery.appendChild(wrapper);
+        wrappers.push(wrapper);
+
+        // On click/tap for mobile:
+        wrapper.addEventListener("click", () => {
+            if (window.innerWidth < 1024) {
+                activateImage(index);
+            }
+        });
+
+        // On hover for desktop + tablets:
+        wrapper.addEventListener("mouseenter", () => {
+            if (window.innerWidth >= 1024) {
+                activateImage(index);
+            }
+        });
+    });
+
+    // Desktop leave resets:
+    gallery.addEventListener("mouseleave", () => {
+        if (window.innerWidth >= 1024) {
+            activateImage(0);
+        }
+    });
+
+    viewerContainer.appendChild(gallery);
+
+    function activateImage(activeIndex) {
+        wrappers.forEach((wrapper, i) => {
+            if (i === activeIndex) {
+                wrapper.style.flexBasis = "50%";
+                const img = wrapper.querySelector("img");
+                img.style.filter = "none";
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+                img.style.objectPosition = "center center";
+            } else {
+                wrapper.style.flexBasis = "25%";
+                const img = wrapper.querySelector("img");
+                img.style.filter = "blur(2px) brightness(50%)";
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+                img.style.objectPosition = "center center";
+            }
+        });
+    }
+
+    window.addEventListener("resize", handleResize);
+    handleResize();
+
+    function handleResize() {
+        if (window.innerWidth < 1024) {
+            // MOBILE + SMALL TABLETS
+            gallery.style.height = "350px";
+            gallery.style.flexDirection = "row";
+            gallery.style.overflowX = "hidden";
+            gallery.style.overflowY = "hidden";
+            gallery.style.flexWrap = "nowrap";
+            gallery.style.justifyContent = "space-between";
+
+            wrappers.forEach((wrapper, i) => {
+                wrapper.style.flexBasis = "33.33%";
+                wrapper.style.height = "100%";
+
+                const img = wrapper.querySelector("img");
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+                img.style.objectPosition = "center center";
+                img.style.filter = "none";
+            });
+
+            // Expand middle image by default
+            activateImage(1);
+
+        } else {
+            // DESKTOP + LARGE TABLETS (iPad)
+            gallery.style.height = "450px";
+            gallery.style.flexDirection = "row";
+            gallery.style.overflowX = "hidden";
+
+            wrappers.forEach((wrapper, i) => {
+                wrapper.style.flexBasis = i === 0 ? "50%" : "25%";
+                wrapper.style.height = "100%";
+
+                const img = wrapper.querySelector("img");
+                img.style.width = "100%";
+                img.style.height = "100%";
+                img.style.objectFit = "cover";
+                img.style.objectPosition = "center center";
+                img.style.filter = i !== 0 ? "blur(2px) brightness(50%)" : "none";
+            });
+
+            activateImage(0);
+        }
+    }
+
+    // Activate middle image initially for mobile
+    if (window.innerWidth < 1024) {
+        activateImage(1);
+    } else {
+        activateImage(0);
+    }
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
